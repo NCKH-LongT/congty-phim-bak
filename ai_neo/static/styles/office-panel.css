@@ -1,0 +1,64 @@
+.eyebrow {
+  color: #82d8c9;
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+.office-section {
+  margin: 10px 0 30px;
+  border: 1px solid #334455;
+  background: #182331;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 65px #070d1488;
+}
+.office-panel {
+  padding: 16px;
+}
+.office-panel[hidden] {
+  display: none;
+}
+.office-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 0;
+}
+.nameplate-legend {
+  margin: 16px 0 0;
+  color: #c7d8e1;
+  font-size: 0.78rem;
+}
+.rank {
+  font-weight: 800;
+}
+.rank-1 {
+  color: #94a9b9;
+}
+.rank-2 {
+  color: #7acbff;
+}
+.rank-3 {
+  color: #b9a0ff;
+}
+.rank-4 {
+  color: #ffd477;
+}
+.mood-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.mood-dot.happy {
+  background: #67e2b1;
+}
+.mood-dot.normal {
+  background: #a8bdcf;
+}
+.mood-dot.hungry {
+  background: #ffb86c;
+}
+.mood-dot.sad {
+  background: #8aa8ff;
+}

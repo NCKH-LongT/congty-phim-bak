@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+var/
+.git/
+.env
+.env.*
+!.env.example
+!.env.production.example

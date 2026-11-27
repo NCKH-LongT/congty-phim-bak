@@ -1,0 +1,10 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir 'torch==2.15.0+cpu' --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir 'openai-whisper==20250625'
+RUN pip install --no-cache-dir 'cryptography>=46,<47'
+COPY ai_neo /app/ai_neo
+CMD ["python", "-m", "ai_neo.direct_film.whisper_worker", "--db", "/data/ai-neo.sqlite3"]

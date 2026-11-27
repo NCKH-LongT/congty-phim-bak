@@ -1,0 +1,17 @@
+.iso-chat { max-width: 900px; }
+.iso-chat-log {
+  display: grid;
+  gap: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+  margin: 16px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.iso-chat-line { max-width: 85%; padding: 10px 12px; border-radius: 10px; background: #282e32; }
+.iso-chat-line.own { margin-left: auto; background: #243d36; }
+.iso-chat-line strong { display: block; margin-bottom: 4px; }
+.iso-chat-line p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.iso-suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.iso-suggestions button { font-size: 0.85rem; }

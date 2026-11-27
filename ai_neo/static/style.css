@@ -1,0 +1,25 @@
+/* Keep this import order: later feature rules refine the shared layout. */
+@import url("./styles/base.css");
+@import url("./styles/office-panel.css");
+@import url("./styles/mailbox.css");
+@import url("./styles/agent-dialog.css");
+@import url("./styles/office-scene.css");
+@import url("./styles/settings.css");
+@import url("./styles/editor.css");
+@import url("./styles/workflow.css");
+@import url("./styles/responsive.css");
+@import url("./styles/avatars.css");
+@import url("./styles/studio.css");
+@import url("./styles/memory.css");
+@import url("./styles/plans.css");
+@import url("./styles/society.css");
+@import url("./styles/resources.css");
+@import url("./styles/rides.css");
+@import url("./styles/activity.css");
+@import url("./styles/office-results.css");
+@import url("./styles/compact.css");
+@import url("./styles/processing.css");
+@import url("./styles/iso.css");
+@import url("./styles/direct-film.css");
+@import url("./styles/navigation.css");
+.n8n-editor { width: 100%; height: 800px; border: 0; }

@@ -1,0 +1,100 @@
+{
+  "id": "liem-studio-master",
+  "name": "Liêm Studio · MẪU GỐC · Theo dõi công việc",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual",
+      "name": "Bắt đầu kiểm tra",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "290231b9eb7744008393b723684b1595",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "id": "webhook",
+      "webhookId": "2f22e7b1-88de-4e49-bbf2-7dcb6d9f50cc",
+      "name": "Yêu cầu từ Liêm Studio",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://web:8000/mcp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"neo_list_jobs\", \"arguments\": {\"company_id\": \"00000000-0000-0000-0000-000000000000\"}}}",
+        "options": {}
+      },
+      "id": "jobs",
+      "name": "Lấy công việc công ty",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## MẪU GỐC · Admin\nWorkflow này đang TẮT. company_id bằng 00000000-0000-0000-0000-000000000000 là placeholder. Chưa có credential MCP và webhook; không chạy trực tiếp.\n\nKhi cấp cho một công ty, Studio tạo bản sao với company_id và credential chỉ đọc riêng. User chỉ thao tác qua Liêm Studio.",
+        "height": 260,
+        "width": 520
+      },
+      "id": "help",
+      "name": "Hướng dẫn",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        220
+      ]
+    }
+  ],
+  "connections": {
+    "Bắt đầu kiểm tra": {
+      "main": [
+        [
+          {
+            "node": "Lấy công việc công ty",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Yêu cầu từ Liêm Studio": {
+      "main": [
+        [
+          {
+            "node": "Lấy công việc công ty",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

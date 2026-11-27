@@ -1,0 +1,26 @@
+# Docker Desktop: keep SQLite WAL/shared-memory files on the VM's native filesystem.
+# Migrate the existing data before using this override (see README).
+services:
+  web:
+    volumes:
+      - desktop_data:/data
+  worker:
+    volumes:
+      - desktop_data:/data
+  system-worker:
+    volumes:
+      - desktop_data:/data
+  discord-worker:
+    volumes:
+      - desktop_data:/data
+  media-worker:
+    volumes:
+      - desktop_data:/data
+  npc-worker:
+    volumes:
+      - desktop_data:/data
+
+volumes:
+  desktop_data:
+    external: true
+    name: ${NEO_DESKTOP_DATA_VOLUME:-ai-neo-desktop-data}

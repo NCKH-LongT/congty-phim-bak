@@ -1,0 +1,48 @@
+x-production-data: &production-data
+  type: bind
+  source: ${NEO_DATA_DIR:-./var}
+  target: /data
+
+services:
+  web:
+    image: ${NEO_IMAGE:?NEO_IMAGE is required}
+    volumes: [*production-data, "iso_service_key:/run/neo-iso:ro"]
+    environment:
+      N8N_INTERNAL_EDITOR_URL: ${N8N_PUBLIC_URL:-https://n8n.tiemnet.fun/}
+      N8N_ISO_API_KEY_FILE: /run/neo-iso/api-key
+  worker:
+    image: ${NEO_IMAGE:?NEO_IMAGE is required}
+    volumes: [*production-data, "iso_service_key:/run/neo-iso:ro"]
+    environment:
+      N8N_ISO_API_KEY_FILE: /run/neo-iso/api-key
+  system-worker:
+    image: ${NEO_IMAGE:?NEO_IMAGE is required}
+    profiles: [system-worker]
+    volumes: [*production-data]
+  discord-worker:
+    image: ${NEO_IMAGE:?NEO_IMAGE is required}
+    volumes: [*production-data]
+  media-worker:
+    image: ${NEO_IMAGE:?NEO_IMAGE is required}
+    volumes: [*production-data]
+  film-whisper:
+    image: ${NEO_WHISPER_IMAGE:-ai-neo:whisper-local}
+    volumes: [*production-data]
+  npc-worker:
+    image: ${NEO_IMAGE:?NEO_IMAGE is required}
+    volumes: [*production-data]
+  n8n:
+    environment:
+      N8N_EDITOR_BASE_URL: ${N8N_PUBLIC_URL:-https://n8n.tiemnet.fun/}
+      N8N_WEBHOOK_URL: ${N8N_PUBLIC_URL:-https://n8n.tiemnet.fun/}
+      N8N_PROXY_HOPS: "1"
+      N8N_SECURE_COOKIE: "true"
+      N8N_CONTENT_SECURITY_POLICY: "script-src <nonce> 'strict-dynamic' 'unsafe-eval'; object-src 'none'; base-uri 'none'; frame-ancestors ${PUBLIC_BASE_URL:-https://congty.tiemnet.fun}"
+      N8N_POSTMESSAGE_ALLOWED_ORIGINS: ${PUBLIC_BASE_URL:-https://congty.tiemnet.fun}
+
+volumes:
+  iso_service_key:
+    name: ai-neo-prod-iso-service-key
+  n8n_data:
+    name: ai-neo-prod-n8n-data
+    external: false

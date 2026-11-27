@@ -1,0 +1,39 @@
+.sidebar { gap: 20px; padding: 24px 14px; }
+.nav-item { display: flex; align-items: center; gap: 9px; }
+.nav-icon { width: 17px; height: 17px; flex: 0 0 17px; }
+.global-navigation .nav-icon { color: var(--muted); }
+.company-navigation { border-top: 1px solid var(--line); padding-top: 5px; }
+.company-navigation .nav-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+.company-nav { margin: 8px 0; border: 1px solid transparent; border-radius: 12px; overflow: hidden; }
+.company-switch { display: flex; align-items: center; gap: 9px; padding: 11px 9px; text-decoration: none; color: #f3f4f7; background: #1e222b; }
+.company-switch:hover { background: #282e38; }
+.company-mark { width: 30px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: #303845; color: #c3ccdf; flex-shrink: 0; }
+.company-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.company-copy strong { font-size: .83rem; overflow-wrap: anywhere; }
+.company-copy small { color: var(--muted); font-size: .65rem; }
+.company-chevron { margin-left: auto; color: var(--muted); }
+.company-nav.is-active { border-color: #667d4b; background: #1b211b; }
+.company-nav.is-active .company-switch { background: #273323; }
+.company-nav.is-active .company-mark { background: #405735; color: var(--accent); }
+.company-submenu { padding: 7px 5px 9px; }
+.company-submenu .nav-item { padding: 8px 8px 8px 14px; font-size: .76rem; color: #c5cdbf; }
+.company-submenu .nav-icon { width: 15px; height: 15px; flex-basis: 15px; color: #a6bb92; }
+.company-submenu .nav-item:hover { background: #303a2b; color: #eef6e7; }
+.mailbox-count { display: inline-flex; justify-content: center; align-items: center; min-width: 1.35em; height: 1.35em; padding: 0 .35em; border-radius: 1em; background: #d26652; color: #fff; font-size: .72rem; font-weight: 700; line-height: 1; }
+.mailbox-count[hidden] { display: none; }
+.company-switch .mailbox-count { margin-left: auto; }
+.company-switch .mailbox-count:not([hidden]) + .company-chevron { margin-left: 0; }
+.header-mailbox { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.system-skill-note { border-left: 3px solid var(--accent); padding-left: 15px; }
+.skills-page label:has(input[type="checkbox"]) { display: flex; align-items: center; gap: 9px; }
+.skills-page input[type="checkbox"] { width: auto; flex: 0 0 auto; }
+.guardrail-decisions { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.guardrail-decisions th,.guardrail-decisions td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; }
+@media (min-width: 921px) {
+  .shell, body:not(:has(.office-stage)) .shell { grid-template-columns: 242px minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .sidebar .global-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .sidebar .company-submenu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .company-submenu .nav-item { padding: 8px; }
+}

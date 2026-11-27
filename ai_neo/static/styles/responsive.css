@@ -1,0 +1,142 @@
+@media (max-width: 920px) {
+  .shell {
+    grid-template-columns: 175px minmax(0, 1fr);
+  }
+  .dashboard,
+  .org-grid,
+  .office-data-grid,
+  .workflow-intro {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .shell {
+    display: block;
+  }
+  .sidebar {
+    padding: 16px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    gap: 12px;
+  }
+  .sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+  }
+  .sidebar .nav-label {
+    display: none;
+  }
+  .sidebar .sidebar-note {
+    margin: 4px 10px;
+  }
+  .account {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  main {
+    padding: 24px 16px;
+  }
+  .studio-header {
+    display: block;
+  }
+  .office-stage {
+    height: 570px;
+  }
+  .office-stage:fullscreen {
+    height: 100vh;
+    height: 100dvh;
+  }
+  .office-hud {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 5px;
+  }
+  .office-hud-heading strong {
+    font-size: 0.94rem;
+  }
+  .office-stats span {
+    min-width: 52px;
+    padding: 4px;
+    font-size: 0.58rem;
+  }
+  .office-stats b {
+    font-size: 0.83rem;
+  }
+  .office-toolbar button {
+    padding: 7px 8px;
+  }
+  .office-toolbar {
+    margin-right: 44px;
+  }
+  .office-fullscreen-button {
+    top: 58px;
+    width: 38px;
+    height: 34px;
+    padding: 0;
+    font-size: 0;
+  }
+  .office-fullscreen-button::before {
+    content: "⛶";
+    font-size: 1.15rem;
+  }
+  .office-dock,
+  .agent-dialog {
+    top: 105px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-height: calc(100% - 118px);
+  }
+  .office-dock.mail-open {
+    width: auto;
+  }
+  .mailbox-layout {
+    grid-template-columns: 1fr;
+  }
+  .office-mail-list {
+    max-height: 130px;
+  }
+  .office-mail-detail {
+    max-height: 320px;
+  }
+  .mailbox-tools {
+    flex-wrap: wrap;
+  }
+  .mailbox-tools input {
+    flex-basis: 100%;
+  }
+  .office-selection {
+    top: 106px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+  }
+  .office-hint {
+    font-size: 0.67rem;
+    left: 8px;
+    right: 105px;
+    text-align: left;
+  }
+  .agent-chat-form,
+  .agent-task-form {
+    display: grid;
+  }
+  .agent-chat-form button,
+  .agent-task-form button {
+    width: 100%;
+  }
+  .office-bubble {
+    max-width: 155px;
+    padding: 6px 8px;
+    font-size: 0.68rem;
+  }
+  .agent-profile-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .settings-row {
+    flex-wrap: wrap;
+  }
+}

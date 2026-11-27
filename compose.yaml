@@ -1,0 +1,175 @@
+services:
+  iso-pilot-mock:
+    image: docker.n8n.io/n8nio/n8n:2.48.4
+    profiles: [iso-pilot]
+    entrypoint: ["node"]
+    command: ["/pilot/iso-pilot.mjs"]
+    environment:
+      ISO_PILOT_HOST: 0.0.0.0
+      ISO_PILOT_CALLBACK_TOKEN: ${ISO_PILOT_CALLBACK_TOKEN:-}
+    volumes:
+      - ./services/liem-iso/pilot/iso-pilot.mjs:/pilot/iso-pilot.mjs:ro
+    restart: "no"
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.48.4
+    profiles: [n8n]
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        if [ -z "$$N8N_ENCRYPTION_KEY" ] || [ -z "$$N8N_INSTANCE_OWNER_EMAIL" ] ||
+           [ -z "$$N8N_INSTANCE_OWNER_PASSWORD_HASH" ]; then
+          echo 'n8n requires N8N_ENCRYPTION_KEY, NEO_ADMIN_EMAIL and N8N_INSTANCE_OWNER_PASSWORD_HASH' >&2
+          exit 1
+        fi
+        exec tini -- /docker-entrypoint.sh
+    ports:
+      - "127.0.0.1:${N8N_PORT:-33689}:5678"
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-}
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "true"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_UNVERIFIED_PACKAGES_ENABLED: "false"
+      N8N_SECURE_COOKIE: ${N8N_SECURE_COOKIE:-false}
+      N8N_CONTENT_SECURITY_POLICY: "script-src <nonce> 'strict-dynamic' 'unsafe-eval'; object-src 'none'; base-uri 'none'; frame-ancestors ${N8N_STUDIO_ORIGIN:-http://127.0.0.1:18081}"
+      N8N_POSTMESSAGE_ALLOWED_ORIGINS: ${N8N_STUDIO_ORIGIN:-http://127.0.0.1:18081}
+      N8N_INSTANCE_OWNER_MANAGED_BY_ENV: "true"
+      N8N_INSTANCE_OWNER_EMAIL: ${NEO_ADMIN_EMAIL:-}
+      N8N_INSTANCE_OWNER_FIRST_NAME: Admin
+      N8N_INSTANCE_OWNER_LAST_NAME: AI NEO
+      N8N_INSTANCE_OWNER_PASSWORD_HASH: ${N8N_INSTANCE_OWNER_PASSWORD_HASH:-}
+      GENERIC_TIMEZONE: Asia/Ho_Chi_Minh
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - n8n_data:/home/node/.n8n
+  web:
+    build: .
+    restart: unless-stopped
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    ports:
+      - "127.0.0.1:${NEO_PORT:-18080}:8000"
+    volumes:
+      - ./var:/data
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://127.0.0.1:18080}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+  worker:
+    build: .
+    restart: unless-stopped
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: ["python", "-m", "ai_neo.worker", "--db", "/data/ai-neo.sqlite3"]
+    volumes:
+      - ./var:/data
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://127.0.0.1:18080}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  system-worker:
+    build: .
+    restart: unless-stopped
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: ["python", "-m", "ai_neo.system_worker", "--db", "/data/ai-neo.sqlite3"]
+    volumes:
+      - ./var:/data
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://127.0.0.1:18080}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  discord-worker:
+    build: .
+    restart: unless-stopped
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: ["python", "-m", "ai_neo.discord_worker", "--db", "/data/ai-neo.sqlite3"]
+    volumes:
+      - ./var:/data
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://127.0.0.1:18080}
+  media-worker:
+    build: .
+    restart: unless-stopped
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: ["python", "-m", "ai_neo.media_worker", "--db", "/data/ai-neo.sqlite3"]
+    volumes:
+      - ./var:/data
+    env_file:
+      - path: .env
+        required: false
+  film-whisper:
+    build:
+      context: .
+      dockerfile: Dockerfile.whisper
+    profiles: [film-whisper]
+    restart: unless-stopped
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    cpus: ${WHISPER_CPUS:-2.0}
+    mem_limit: ${WHISPER_MEMORY:-4g}
+    environment:
+      WHISPER_MODEL: ${WHISPER_MODEL:-tiny}
+      WHISPER_CACHE_DIR: /data/whisper-models
+    volumes:
+      - ./var:/data
+  npc-worker:
+    build: .
+    restart: unless-stopped
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: ["python", "-m", "ai_neo.npc_worker", "--db", "/data/ai-neo.sqlite3"]
+    volumes:
+      - ./var:/data
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NEO_NPC_URL: http://ollama:11434/api/generate
+      NEO_NPC_MODEL: ${NEO_NPC_MODEL:-qwen3:1.7b}
+    depends_on:
+      ollama:
+        condition: service_healthy
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    cpus: ${OLLAMA_CPUS:-4.0}
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_NUM_PARALLEL: 1
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  ollama-init:
+    image: ollama/ollama:latest
+    restart: on-failure
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    command: ["pull", "${NEO_NPC_MODEL:-qwen3:1.7b}"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+volumes:
+  ollama_data:
+  n8n_data:
+    name: ${N8N_DATA_VOLUME:-ai-neo-n8n-data}
+    external: ${N8N_DATA_EXTERNAL:-false}

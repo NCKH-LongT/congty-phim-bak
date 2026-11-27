@@ -1,0 +1,58 @@
+.office-editor-shell {
+  margin: 18px 0 28px;
+}
+.office-editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+}
+.office-editor-toolbar button {
+  width: auto;
+  padding: 8px 11px;
+}
+.office-editor-toolbar a {
+  color: var(--accent);
+  margin-left: 6px;
+}
+.office-editor-canvas-wrap {
+  overflow: auto;
+  border: 1px solid #3b526b;
+  border-radius: 10px;
+  background: #142237;
+  margin-bottom: 12px;
+}
+#office-editor-canvas {
+  display: block;
+  width: 920px;
+  height: 660px;
+  touch-action: none;
+  cursor: grab;
+}
+#office-editor-canvas:active {
+  cursor: grabbing;
+}
+#office-editor-status {
+  color: #bde8d6;
+  font-size: 0.85rem;
+}
+dialog#film-reel {
+  width: min(900px, calc(100vw - 28px));
+  max-height: 88vh;
+  overflow: auto;
+  color: #f2f3f6;
+  background: #1a1d24;
+  border: 1px solid #4b6571;
+  border-radius: 16px;
+  padding: 22px;
+}
+dialog#film-reel::backdrop {
+  background: #05080bba;
+}
+.reel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}

@@ -1,0 +1,41 @@
+/* Work in progress stays visible while SSE/polling replaces the status. */
+.processing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #75bfdf;
+  border-radius: 10px;
+  background: #1b3541;
+  color: #d9f4ff;
+}
+.processing-indicator-dot,
+.workflow-card.running .workflow-status::before,
+.studio-node.running::before,
+.person-row .status.processing::before,
+.agent-work-item.work-running summary strong::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #6ad3fa;
+  box-shadow: 0 0 0 0 #6ad3fa88;
+  animation: work-pulse 1.5s ease-out infinite;
+}
+.processing-indicator-dot { width: 12px; height: 12px; flex-basis: 12px; }
+.workflow-card.running,
+.studio-node.running { background-image: linear-gradient(100deg, transparent 20%, #80cff011 50%, transparent 80%); background-size: 240% 100%; animation: work-sheen 3s linear infinite; }
+@keyframes work-pulse { 70% { box-shadow: 0 0 0 8px #6ad3fa00; } 100% { box-shadow: 0 0 0 0 #6ad3fa00; } }
+@keyframes work-sheen { to { background-position-x: -240%; } }
+@media (prefers-reduced-motion: reduce) {
+  .processing-indicator-dot,
+  .workflow-card.running .workflow-status::before,
+  .studio-node.running::before,
+  .person-row .status.processing::before,
+  .agent-work-item.work-running summary strong::before,
+  .workflow-card.running,
+  .studio-node.running { animation: none; }
+}

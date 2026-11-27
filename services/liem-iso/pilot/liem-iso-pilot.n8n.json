@@ -1,0 +1,43 @@
+{
+  "name": "Liêm ISO · Liêm Studio · Pilot",
+  "nodes": [
+    {
+      "id": "c2fe25cf-2202-4003-8aac-ef2d6afbb5ab",
+      "name": "Nhận sự kiện pilot",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "d490d14f-6056-4781-a53a-6ae98cc7af79",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "liem-studio-iso-pilot-v1",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "3ddf92a6-121b-4c0a-8200-31b869ab2f01",
+      "name": "Điều phối bước theo vị trí",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [280, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "http://iso-pilot-mock:8099/pilot/events",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": { "timeout": 10000 }
+      }
+    }
+  ],
+  "connections": {
+    "Nhận sự kiện pilot": {
+      "main": [[{"node": "Điều phối bước theo vị trí", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

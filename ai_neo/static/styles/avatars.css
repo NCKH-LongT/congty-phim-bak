@@ -1,0 +1,21 @@
+.agent-appearance {
+  margin: 12px 0;
+  padding: 10px;
+  border: 1px solid #456078;
+  border-radius: 10px;
+}
+.agent-appearance summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.agent-appearance form {
+  margin-top: 12px;
+}
+.agent-appearance input[type="file"] {
+  max-width: 100%;
+  min-width: 0;
+}
+.agent-appearance .muted,
+#agent-asset-status {
+  font-size: 0.8rem;
+}

@@ -1,0 +1,59 @@
+.agent-chat-tools,
+.agent-journal-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.8rem 0;
+}
+.agent-chat-tools strong {
+  margin-right: auto;
+}
+.agent-chat-task {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.65rem;
+  border: 1px solid #4e6c8a;
+  border-radius: 0.6rem;
+  color: #9bdcff;
+  overflow-wrap: anywhere;
+}
+.agent-chat-line time {
+  display: block;
+  opacity: 0.65;
+  font-size: 0.75rem;
+  margin-top: 0.4rem;
+}
+.agent-memory {
+  margin: 0.8rem 0;
+  padding: 0.7rem;
+  border: 1px solid #34465c;
+  border-radius: 0.6rem;
+}
+.agent-memory summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.agent-memory form {
+  margin-top: 0.8rem;
+}
+.agent-journal-summary {
+  padding: 0.7rem;
+  border-radius: 0.5rem;
+  background: #182d42;
+  line-height: 1.8;
+}
+.agent-journal-list {
+  max-height: 22rem;
+  overflow: auto;
+  padding-left: 1.25rem;
+}
+.agent-journal-list li {
+  margin: 0.8rem 0;
+  overflow-wrap: anywhere;
+}
+.agent-journal-list p {
+  white-space: pre-wrap;
+  font-size: 0.85rem;
+  margin: 0.3rem 0;
+}

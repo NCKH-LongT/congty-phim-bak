@@ -1,0 +1,40 @@
+.bumper-price {
+  color: #ffe3a2;
+  font-weight: 700;
+}
+.bumper-seats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+.bumper-seat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.8rem;
+  background: #16283b;
+  border: 1px solid var(--car-color);
+  border-radius: 12px;
+  min-width: 0;
+}
+.bumper-seat span {
+  overflow-wrap: anywhere;
+  font-size: 0.88rem;
+}
+.bumper-seat progress {
+  width: 100%;
+  height: 0.45rem;
+  accent-color: var(--car-color);
+}
+.bumper-queue {
+  padding-left: 1.3rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.office-stage .office-dock,
+.office-stage .agent-dialog,
+.office-stage .office-selection {
+  top: var(--office-panel-top, 115px);
+  max-height: calc(100% - var(--office-panel-top, 115px) - 12px);
+}

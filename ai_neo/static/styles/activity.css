@@ -1,0 +1,50 @@
+.company-health {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 14px; padding: 14px 18px; margin-bottom: 24px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+}
+.connection-copy { display: grid; gap: 5px; flex: 1 1 320px; min-width: 0; }
+.connection-copy small { color: var(--muted); font-size: .78rem; }
+.connection-state { display: flex; align-items: center; gap: 7px; color: #e1e4ea; text-decoration: none; flex-wrap: wrap; }
+.connection-dot { width: 9px; height: 9px; flex-shrink: 0; border-radius: 50%; background: #a9afbb; }
+[data-film-state="healthy"] .connection-dot { background: #9cdb7d; }
+[data-film-state="stale"] .connection-dot, [data-film-state="unverified"] .connection-dot { background: #e7c16d; }
+[data-film-state="error"] .connection-dot, [data-film-state="auth_error"] .connection-dot,
+[data-film-state="permission_error"] .connection-dot,
+[data-film-state="configuration_error"] .connection-dot { background: #ff9191; }
+.connection-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: .82rem; }
+.connection-actions form { margin: 0; }
+.connection-actions button { margin: 0; }
+[data-film-issues] { font-size: .82rem; color: #e7c16d; }
+.work-log-link { white-space: nowrap; }
+.work-log-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.work-log-filters label { display: grid; gap: 7px; font-size: .85rem; min-width: 0; }
+.work-log-filters input, .work-log-filters select { width: 100%; min-width: 0; }
+.work-log-filter-actions { display: flex; align-items: end; gap: 16px; flex-wrap: wrap; }
+.work-log-filter-actions a { margin-bottom: 10px; }
+.work-log-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 20px 0; }
+.work-log-total { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.work-log-total span { font-size: .8rem; color: var(--muted); }
+.work-log-total strong { font-size: 1.65rem; }
+.work-log-status { border: 1px solid currentColor; border-radius: 20px; padding: 3px 9px; font-size: .78rem; }
+.work-log-status.running, .work-log-total.running strong { color: #9ccaff; }
+.work-log-status.waiting, .work-log-total.waiting strong { color: #e7c16d; }
+.work-log-status.done, .work-log-total.done strong { color: #9cdb7d; }
+.work-log-status.error, .work-log-total.error strong { color: #ff9191; }
+.work-log-status.cancelled, .work-log-total.cancelled strong { color: #a9afbb; }
+.work-log-event { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.work-log-event:last-child { border: 0; }
+.work-log-time { display: grid; align-content: start; gap: 6px; font-size: .8rem; color: var(--muted); }
+.work-log-content { display: grid; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+.work-log-heading { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.work-log-content details { margin: 0; font-size: .82rem; }
+.work-log-cancel { margin: 0; }
+.work-log-cancel button { margin: 0; }
+.work-log-detail { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; color: #ffb3a8; background: #241e23; border-radius: 8px; }
+.work-log-pagination { display: flex; justify-content: center; gap: 24px; margin: 24px 0; }
+@media (max-width: 600px) {
+  .company-health { padding: 12px; }
+  .connection-actions { gap: 12px; }
+  .work-log-event { grid-template-columns: 1fr; gap: 10px; }
+  .work-log-time { display: flex; flex-wrap: wrap; gap: 10px; }
+}

@@ -1,0 +1,236 @@
+.model-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 9px;
+  margin: 15px 0;
+}
+.model-preset {
+  background: #1d3340;
+  color: #e9f6f4;
+  border: 1px solid #3c5b67;
+  padding: 11px;
+  text-align: left;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.model-preset:hover,
+.model-preset:focus-visible {
+  border-color: #76d9c3;
+  background: #274451;
+}
+.model-preset strong,
+.model-preset span,
+.model-preset small {
+  display: block;
+}
+.model-preset strong {
+  color: #8ce1c9;
+  font-size: 0.72rem;
+}
+.model-preset span {
+  font-weight: 700;
+  margin: 3px 0;
+}
+.model-preset small {
+  color: #b8cbd0;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.office-data-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+  align-items: start;
+}
+.office-data-grid .panel {
+  min-width: 0;
+}
+.office-data-grid h2 {
+  margin-bottom: 6px;
+}
+.person-list {
+  display: grid;
+  gap: 2px;
+  max-height: 380px;
+  overflow: auto;
+  margin: 18px 0;
+}
+.person-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 11px;
+  padding: 9px;
+  background: transparent;
+  color: inherit;
+  border-bottom: 1px solid #333a47;
+  text-align: left;
+  border-radius: 4px;
+}
+.person-row:hover {
+  background: #29333e;
+}
+.avatar-chip {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #4f82b8;
+  color: white;
+  font-weight: 900;
+}
+.avatar-1 {
+  background: #8d64b5;
+}
+.avatar-2 {
+  background: #e17f70;
+}
+.avatar-3 {
+  background: #6f9e79;
+}
+.avatar-4 {
+  background: #cc9c52;
+}
+.avatar-5 {
+  background: #5ba4a9;
+}
+.avatar-6 {
+  background: #db839a;
+}
+.avatar-7 {
+  background: #7188cd;
+}
+.person-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+.person-copy strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.9rem;
+}
+.person-copy small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.74rem;
+}
+.status {
+  flex: 0 0 auto;
+  margin-left: auto;
+  border-radius: 30px;
+  padding: 5px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.status.busy {
+  color: #f3c278;
+  background: #59402e;
+}
+.status.idle {
+  color: #9ce2c4;
+  background: #24453d;
+}
+.status.done {
+  color: #b4bbc5;
+  background: #343a42;
+}
+.task-form {
+  margin: 18px 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.task-list {
+  display: grid;
+  gap: 8px;
+  max-height: 350px;
+  overflow: auto;
+}
+.task-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.task-row > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.task-row strong {
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+.task-row small {
+  font-size: 0.75rem;
+}
+.small-button {
+  padding: 7px 9px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.organization-title {
+  margin: 10px 0 16px;
+  font-size: 1.4rem;
+}
+.studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: -8px 0 26px;
+}
+.studio-actions a {
+  padding: 10px 13px;
+  border: 1px solid #435063;
+  border-radius: 9px;
+  color: #d9f5e7;
+  background: #1d2934;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.studio-actions a:hover {
+  border-color: var(--accent);
+}
+
+.skills-page, .skills-page form, .skills-page label, .skills-page details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.skills-page select, .skills-page textarea, .skills-page input, .skills-page button {
+  max-width: 100%;
+  min-width: 0;
+}
+.skills-page button { white-space: normal; }
+.skills-page pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 28rem;
+  overflow: auto;
+  padding: 12px;
+  background: #111318;
+}
+.skills-page details { margin: 12px 0; }
+.skills-page nav { margin: 20px 0; }
+.skills-page article small { display: block; margin: 8px 0; }
+
+#openrouter-plan { min-width: 0; overflow-wrap: anywhere; }
+#openrouter-plan .table-scroll { overflow-x: auto; }
+#openrouter-plan table { width: 100%; border-collapse: collapse; }
+#openrouter-plan th, #openrouter-plan td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+#openrouter-plan caption { text-align: left; padding-bottom: 10px; }
+#openrouter-plan select, #openrouter-plan input, #openrouter-plan button {
+  min-width: 0;
+  max-width: 100%;
+}
+#openrouter-plan button { white-space: normal; }
